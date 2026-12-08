@@ -1,0 +1,13 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# IDE
+.idea/
+
+# macOS
+.DS_Store
+
+# Other
+settings.local.json
+*.tsbuildinfo

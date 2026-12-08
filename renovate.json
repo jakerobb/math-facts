@@ -1,0 +1,52 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    "docker:pinDigests"
+  ],
+  "timezone": "America/Detroit",
+  "gitAuthor": "Jake Robb <jakerobb@users.noreply.github.com>",
+  "platformCommit": "disabled",
+  "prHourlyLimit": 0,
+  "constraints": {
+    "npm": "<12"
+  },
+  "packageRules": [
+    {
+      "description": "Don't let Renovate bump the constraints.npm cap above. It's a workaround for npm 12's EALLOWREMOTE bug (npm/cli#9800), removed by hand (see todo/FUTURE.md in the homelab repo), not by an update PR.",
+      "matchManagers": [
+        "renovate-config"
+      ],
+      "matchPackageNames": [
+        "npm"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Move Node (the Dockerfile image and .nvmrc, which must agree) and @types/node together. No version pin: Renovate's node versioning only treats a major as stable once it reaches LTS, so a new LTS line is proposed on its own.",
+      "matchPackageNames": [
+        "node",
+        "@types/node"
+      ],
+      "groupName": "Node.js"
+    },
+    {
+      "description": "typescript-eslint doesn't support TypeScript 7 yet; hold the compiler below 6.1 until it does.",
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<6.1.0"
+    }
+  ],
+  "vulnerabilityAlerts": {
+    "enabled": true
+  },
+  "osvVulnerabilityAlerts": true,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "at any time"
+    ]
+  }
+}

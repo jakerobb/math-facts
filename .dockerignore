@@ -1,0 +1,8 @@
+README.md
+SECURITY.md
+Dockerfile
+.github/
+.idea/
+.claude/
+node_modules/
+dist/
