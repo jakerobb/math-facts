@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { allQuestions, maxOperand, questionsFor, shuffle } from './questions'
+import { allQuestions, balancedShuffle, maxOperand, questionsFor, shuffle } from './questions'
 
 describe('maxOperand', () => {
   it('halves addition and subtraction limits, rounding down', () => {
@@ -60,5 +60,30 @@ describe('shuffle', () => {
   it('keeps every item', () => {
     const items = Array.from({ length: 50 }, (_, i) => i)
     expect(shuffle(items).sort((a, b) => a - b)).toEqual(items)
+  })
+})
+
+describe('balancedShuffle', () => {
+  // Addition to 200 has 10,201 facts; multiplication to 256 has 289.
+  const lopsided = allQuestions({ add: 200, sub: 200, mul: 256, div: 256 })
+
+  it('keeps every fact exactly once', () => {
+    const out = balancedShuffle(lopsided)
+    expect(out).toHaveLength(lopsided.length)
+    expect(new Set(out.map((q) => q.id)).size).toBe(lopsided.length)
+  })
+
+  it('gives each operation an equal share while they all have facts left', () => {
+    const first = balancedShuffle(lopsided).slice(0, 1000)
+    for (const op of ['add', 'sub', 'mul', 'div'] as const) {
+      const share = first.filter((q) => q.op === op).length / first.length
+      expect(share).toBeGreaterThan(0.18)
+      expect(share).toBeLessThan(0.32)
+    }
+  })
+
+  it('finishes the bigger pools once the smaller ones run out', () => {
+    const out = balancedShuffle(lopsided)
+    expect(out.slice(-1000).every((q) => q.op === 'add' || q.op === 'sub')).toBe(true)
   })
 })

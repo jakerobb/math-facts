@@ -87,6 +87,26 @@ export function shuffle<T>(items: readonly T[], random: () => number = Math.rand
   return out
 }
 
+/**
+ * Shuffles so each operation gets an equal share of turns, however many facts
+ * it has. Mixing every fact into one pile would let a big pool drown out a
+ * small one: addition to 200 has 10,201 facts, multiplication to 256 only
+ * 289. Each operation is shuffled on its own, then every turn draws from a
+ * random operation that still has facts left.
+ */
+export function balancedShuffle(items: readonly Question[], random: () => number = Math.random): Question[] {
+  const piles = OPERATIONS.map((op) => ({ facts: shuffle(items.filter((q) => q.op === op), random), next: 0 }))
+    .filter((pile) => pile.facts.length > 0)
+  const out: Question[] = []
+  while (piles.length > 0) {
+    const i = Math.floor(random() * piles.length)
+    const pile = piles[i]!
+    out.push(pile.facts[pile.next++]!)
+    if (pile.next === pile.facts.length) piles.splice(i, 1)
+  }
+  return out
+}
+
 export function formatQuestion(q: Question): string {
   return `${q.left} ${SYMBOL[q.op]} ${q.right}`
 }
