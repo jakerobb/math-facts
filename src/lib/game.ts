@@ -1,4 +1,4 @@
-import { type Question, shuffle } from './questions'
+import { balancedShuffle, type Question } from './questions'
 
 export type Status = 'unseen' | 'skipped' | 'wrong' | 'correct'
 
@@ -13,7 +13,7 @@ export interface Attempt {
 }
 
 export interface Game {
-  /** Shuffled once at the start; later rounds keep this order. */
+  /** Shuffled once at the start, operations evenly mixed; later rounds keep this order. */
   order: Question[]
   status: Record<string, Status>
   /** Questions left in the current round, next one first. */
@@ -25,7 +25,7 @@ export interface Game {
 }
 
 export function newGame(questions: readonly Question[], random?: () => number): Game {
-  const order = shuffle(questions, random)
+  const order = balancedShuffle(questions, random)
   return {
     order,
     status: Object.fromEntries(order.map((q) => [q.id, 'unseen' as Status])),
