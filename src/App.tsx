@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Play } from './components/Play'
 import { Results, type Outcome } from './components/Results'
 import { Setup } from './components/Setup'
@@ -22,6 +22,11 @@ type Screen =
 export default function App() {
   const [settings, setSettings] = useState<Settings>(loadSettings)
   const [screen, setScreen] = useState<Screen>({ name: 'setup' })
+
+  // Each screen starts at the top, not wherever the last one was scrolled to.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [screen.name])
 
   const start = useCallback((s: Settings) => {
     saveSettings(s)
