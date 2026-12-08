@@ -2,7 +2,8 @@ import confetti from 'canvas-confetti'
 import { useEffect, useState } from 'react'
 import { type Attempt, type Game, summarize } from '../lib/game'
 import { formatQuestion, type Limits } from '../lib/questions'
-import { describeLimits, type RecordResult } from '../lib/storage'
+import type { RecordResult } from '../lib/storage'
+import { BestScore } from './BestScore'
 import { formatDuration, formatRate } from './format'
 
 export type Outcome = 'timeout' | 'complete' | 'quit'
@@ -47,7 +48,6 @@ export function Results({ game, limits, minutes, elapsedMs, outcome, record: res
   const summary = summarize(game.attempts, elapsedMs)
   const [filter, setFilter] = useState<Filter>('all')
 
-
   useEffect(() => {
     if (outcome === 'complete') celebrate()
     return () => {
@@ -73,7 +73,7 @@ export function Results({ game, limits, minutes, elapsedMs, outcome, record: res
         <p className="mt-2 text-slate-600 dark:text-slate-400">{headline.sub}</p>
       </header>
 
-      {result?.isRecord && (
+      {result?.isRecord ? (
         <div className="rounded-3xl bg-gradient-to-r from-amber-300 to-yellow-200 p-5 text-center text-amber-950 shadow-lg shadow-amber-300/40">
           <p className="text-2xl font-extrabold">🏆 New record!</p>
           <p className="mt-1">
@@ -81,6 +81,8 @@ export function Results({ game, limits, minutes, elapsedMs, outcome, record: res
             {result.previous ? `, up from ${formatRate(result.previous.correctPerMinute)}` : ''}.
           </p>
         </div>
+      ) : (
+        <BestScore limits={limits} />
       )}
 
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -92,13 +94,11 @@ export function Results({ game, limits, minutes, elapsedMs, outcome, record: res
         <Stat label="Correct / min" value={formatRate(summary.correctPerMinute)} />
       </dl>
 
-      <p className="text-center text-sm text-slate-500 dark:text-slate-400">
-        {describeLimits(limits)}
-        {result && !result.isRecord && result.previous && (
-          <> · Your best: {formatRate(result.previous.correctPerMinute)} correct a minute</>
-        )}
-        {outcome === 'quit' && <> · Games ended early don't count toward records</>}
-      </p>
+      {outcome === 'quit' && (
+        <p className="text-center text-sm text-slate-500 dark:text-slate-400">
+          Games ended early don't count toward records.
+        </p>
+      )}
 
       <div className="flex gap-3">
         <button

@@ -1,7 +1,7 @@
 import { type FormEvent, useState } from 'react'
 import { LABEL, maxOperand, OPERATIONS, type Operation, questionsFor, SYMBOL } from '../lib/questions'
-import { describeLimits, getRecord, selectedLimits, type Settings } from '../lib/storage'
-import { formatRate } from './format'
+import { selectedLimits, type Settings } from '../lib/storage'
+import { BestScore } from './BestScore'
 
 interface Props {
   initial: Settings
@@ -43,7 +43,6 @@ export function Setup({ initial, onStart }: Props) {
   const minutesValid = minutes !== '' && Number.isFinite(parsedMinutes) && parsedMinutes > 0 && parsedMinutes <= 60
   const anyEnabled = OPERATIONS.some((op) => enabled[op])
   const canStart = minutesValid && anyEnabled && count > 0
-  const record = canStart ? getRecord(selectedLimits(settings)) : undefined
 
   function submit(e: FormEvent) {
     e.preventDefault()
@@ -58,6 +57,8 @@ export function Setup({ initial, onStart }: Props) {
         </h1>
         <p className="mt-2 text-slate-600 dark:text-slate-400">Pick your facts, set the timer, and go!</p>
       </header>
+
+      {anyEnabled && count > 0 && <BestScore limits={selectedLimits(settings)} />}
 
       <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
         <label className="flex items-center justify-between gap-4 text-lg font-semibold">
@@ -131,15 +132,7 @@ export function Setup({ initial, onStart }: Props) {
         ) : count === 0 ? (
           'Those limits leave no questions. Try bigger limits.'
         ) : (
-          <>
-            {count} questions
-            {record && (
-              <>
-                {' · '}Best for {describeLimits(selectedLimits(settings))}:{' '}
-                <strong>{formatRate(record.correctPerMinute)}</strong> correct a minute
-              </>
-            )}
-          </>
+          `${count} questions`
         )}
       </div>
 

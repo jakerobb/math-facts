@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Short screens (an iPhone SE in Safari), where the game squeezes to fit. */
+@custom-variant short (@media (max-height: 640px));
+
 @theme {
   --font-sans: ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif;
 }
