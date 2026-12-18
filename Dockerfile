@@ -1,7 +1,7 @@
 # Build the static site. Runs natively on the build host (the output is
 # platform-independent). Base images are pinned by digest as well as tag;
 # Renovate bumps both together.
-FROM --platform=$BUILDPLATFORM node:26.15.0@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS build
+FROM --platform=$BUILDPLATFORM node:26.15.1@sha256:f7efbd697621b9f37c18767f5e02f116b2301818fb967b56ee7c049fa5d64be4 AS build
 
 WORKDIR /app
 
