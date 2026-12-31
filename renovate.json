@@ -9,8 +9,6 @@
   "gitAuthor": "Jake Robb <jakerobb@users.noreply.github.com>",
   "platformCommit": "disabled",
   "prHourlyLimit": 0,
-  "minimumReleaseAge": "3 days",
-  "minimumReleaseAgeBehaviour": "timestamp-optional",
   "constraints": {
     "npm": "<12"
   },
@@ -42,17 +40,13 @@
     }
   ],
   "vulnerabilityAlerts": {
-    "description": "Fixes skip the 3-day wait, but the weekly lock file rebuild doesn't. Raising the minimum in package.json stops a rebuild from undoing a fresh fix.",
+    "description": "Raise the minimum version in package.json, not just the lock file, so nothing can go back to the vulnerable one.",
     "enabled": true,
     "rangeStrategy": "bump"
   },
   "osvVulnerabilityAlerts": true,
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 5am on monday"],
-    "addLabels": ["automerge"],
-    "automerge": true,
-    "automergeStrategy": "squash",
-    "platformAutomerge": false
+    "schedule": ["before 5am on monday"]
   }
 }
